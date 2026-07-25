@@ -1,7 +1,7 @@
 # Rust / Odra
 target/
 **/target/
-contracts/wasm/
+wasm/
 **/*.rs.bk
 
 # Node / bun / Vite
