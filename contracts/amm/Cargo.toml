@@ -1,0 +1,35 @@
+[package]
+edition = "2021"
+name = "amm"
+version = "0.1.0"
+description = "Constant-product AMM (pair, factory, router) for the Cascade Casper DeFi protocol"
+license = "MIT"
+repository = "https://github.com/alexandre-mrt/casper-cascade"
+
+[dependencies]
+odra = { workspace = true }
+odra-modules = { workspace = true }
+cascade-common = { path = "../common" }
+
+[dev-dependencies]
+odra-test = { workspace = true }
+mock_token = { path = "../mock_token" }
+
+[build-dependencies]
+odra-build = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+odra-build = { workspace = true }
+
+[[bin]]
+name = "amm_build_contract"
+path = "bin/build_contract.rs"
+test = false
+
+[[bin]]
+name = "amm_build_schema"
+path = "bin/build_schema.rs"
+test = false
+
+[lints]
+workspace = true

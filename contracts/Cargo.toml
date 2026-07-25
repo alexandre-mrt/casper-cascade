@@ -1,0 +1,22 @@
+[workspace]
+members = ["common", "mock_token", "amm", "lending"]
+resolver = "2"
+
+[workspace.dependencies]
+odra = { version = "2.9.0", features = [], default-features = false }
+odra-modules = { version = "2.9.0", features = [], default-features = false }
+odra-test = { version = "2.9.0", features = [], default-features = false }
+odra-build = { version = "2.9.0", features = [], default-features = false }
+odra-cli = { version = "2.9.0", features = [], default-features = false }
+
+[workspace.lints.rust]
+# `odra_module` is a cfg set by Odra's `#[odra::module]` macro in the destination
+# crate; the compiler can't see it at definition sites, so allow it explicitly.
+unexpected_cfgs = { level = "allow", check-cfg = ['cfg(odra_module)'] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,20 @@
+[[contracts]]
+fqn = "mock_token::mock_token::MockToken"
+
+[[contracts]]
+fqn = "amm::pair::Pair"
+
+[[contracts]]
+fqn = "amm::factory::Factory"
+
+[[contracts]]
+fqn = "amm::router::Router"
+
+[[contracts]]
+fqn = "lending::market::Market"
+
+[[contracts]]
+fqn = "lending::oracle::PriceOracle"
+
+[[contracts]]
+fqn = "lending::pool::LendingPool"

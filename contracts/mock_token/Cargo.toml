@@ -1,0 +1,34 @@
+[package]
+edition = "2021"
+name = "mock_token"
+version = "0.1.0"
+description = "CEP-18 mock token for local testing of the Cascade protocol (open mint — test only)"
+license = "MIT"
+repository = "https://github.com/alexandre-mrt/casper-cascade"
+
+[dependencies]
+odra = { workspace = true }
+odra-modules = { workspace = true }
+cascade-common = { path = "../common" }
+
+[dev-dependencies]
+odra-test = { workspace = true }
+
+[build-dependencies]
+odra-build = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+odra-build = { workspace = true }
+
+[[bin]]
+name = "mock_token_build_contract"
+path = "bin/build_contract.rs"
+test = false
+
+[[bin]]
+name = "mock_token_build_schema"
+path = "bin/build_schema.rs"
+test = false
+
+[lints]
+workspace = true

@@ -1,0 +1,21 @@
+# Rust / Odra
+target/
+**/target/
+contracts/wasm/
+**/*.rs.bk
+
+# Node / bun / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secret_key*
+
+# OS / editor
+.DS_Store

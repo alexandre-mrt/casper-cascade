@@ -1,0 +1,654 @@
+/*
+ * Cascade global styles — implements the DESIGN.md tokens verbatim.
+ * "Precision instrument for on-chain liquidity": dense, calm, data-first.
+ * No gradients, no glow, no drop shadows (DESIGN.md anti-goals) — separation
+ * is done with 1px hairline borders + spacing only.
+ */
+
+:root {
+  /* DESIGN.md palette (dark-first) */
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-elevated: #1b1f26;
+  --text: #e7eaee;
+  --text-secondary: #9ba3ae;
+  --text-muted: #5b636e;
+  --accent: #e4002b;
+  --accent-hover: #ff2445;
+  --positive: #3fb950;
+  --negative: #f85149;
+  --warning: #d29922;
+  --border: #262b33;
+
+  /* DESIGN.md type: Inter for UI, JetBrains Mono + tabular-nums for numbers */
+  --font-ui: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* DESIGN.md scale: 12/13/14/16/20/28, body 14, tables 13 */
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+
+  /* DESIGN.md layout: ~1100px max width, 8px grid, 10px card radius */
+  --content-max: 1100px;
+  --radius: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+
+  /* DESIGN.md motion: <=150ms, ease-out */
+  --transition: 120ms ease-out;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* DESIGN.md accessibility: visible 2px accent focus rings everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* DESIGN.md motion: respect prefers-reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a11y kill-switch must beat any selector (DESIGN.md reduced-motion rule) */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: same reduced-motion kill-switch */
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * DESIGN.md type: "every balance, price, APY, reserve, health factor is
+ * tabular" — the single most important detail. Apply .num to ALL numbers.
+ */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.02em; /* DESIGN.md: tight tracking on headings */
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------------ */
+/* App shell                                                          */
+/* ------------------------------------------------------------------ */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* DESIGN.md layout: top segmented control, fixed. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-16);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Small red square glyph — geometric, not skeuomorphic (DESIGN.md anti-goals). */
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.nav-tab {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: var(--fs-13);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.nav-tab:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.nav-tab.active {
+  color: var(--text);
+  background: var(--surface-elevated);
+  border-color: var(--border);
+}
+
+.topbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* DESIGN.md: slim amber "No Casper node connected — read-only" strip. */
+.no-node-banner {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.no-node-banner-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 6px var(--space-4);
+  font-size: var(--fs-13);
+  color: var(--warning);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.no-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex-shrink: 0;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.screen-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.screen-title {
+  font-size: var(--fs-20);
+}
+
+.screen-sub {
+  color: var(--text-secondary);
+  font-size: var(--fs-13);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards (DESIGN.md: surface + 1px border, 10px radius, 20px padding, */
+/* no drop shadows)                                                   */
+/* ------------------------------------------------------------------ */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card-narrow {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                            */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.btn:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* DESIGN.md swap card: single full-width red CTA. */
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 14px;
+  font-size: var(--fs-14);
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.btn-small {
+  padding: 4px 10px;
+  font-size: var(--fs-12);
+}
+
+/* ------------------------------------------------------------------ */
+/* Data tables (DESIGN.md: 13px mono data, row hover = subtle         */
+/* elevated fill, no lift)                                            */
+/* ------------------------------------------------------------------ */
+
+.data-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-13);
+}
+
+.data-table caption {
+  /* Visually hidden caption for screen readers (accessibility). */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.data-table th {
+  text-align: left;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child > td {
+  border-bottom: none;
+}
+
+.data-table tbody tr.data-row:hover {
+  background: var(--surface-elevated); /* DESIGN.md: subtle fill, no lift */
+}
+
+.cell-right {
+  text-align: right;
+}
+
+.data-table th.cell-right {
+  text-align: right;
+}
+
+/* Expanded action panel row */
+.row-expand > td {
+  background: var(--surface-elevated);
+  padding: var(--space-3) var(--space-3);
+}
+
+.action-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Forms / token input                                                */
+/* ------------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.action-panel .field {
+  min-width: 220px;
+}
+
+.field-label {
+  font-size: var(--fs-12);
+  color: var(--text-secondary);
+}
+
+.token-input {
+  display: flex;
+  align-items: stretch;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.token-input:focus-within {
+  border-color: var(--text-muted);
+}
+
+.token-input input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  /* Numbers always mono + tabular (DESIGN.md type rule). */
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-16);
+  padding: 10px 12px;
+}
+
+.token-input input::placeholder {
+  color: var(--text-muted);
+}
+
+.token-input input:focus {
+  outline: none; /* focus ring carried by .token-input:focus-within border */
+}
+
+.token-input select,
+.token-input .token-fixed {
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-13);
+  font-weight: 600;
+  padding: 0 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.token-input .token-fixed {
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ */
+/* Swap card details                                                  */
+/* ------------------------------------------------------------------ */
+
+.swap-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.invert-row {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0;
+}
+
+.swap-meta {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-13);
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+}
+
+.meta-row .num {
+  color: var(--text);
+}
+
+.slippage-group {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.slippage-btn {
+  padding: 3px 8px;
+  font-size: var(--fs-12);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.slippage-btn.selected {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.cta-note {
+  margin-top: var(--space-2);
+  font-size: var(--fs-12);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.tx-status {
+  margin-top: var(--space-2);
+  font-size: var(--fs-12);
+  text-align: center;
+}
+
+.tx-status.error {
+  color: var(--negative);
+}
+
+.tx-status.ok {
+  color: var(--positive);
+}
+
+/* ------------------------------------------------------------------ */
+/* Semantics: APY colors are NEVER the only signal — labels + numbers */
+/* accompany them (DESIGN.md accessibility)                           */
+/* ------------------------------------------------------------------ */
+
+.apy-supply {
+  color: var(--positive);
+}
+
+.apy-borrow {
+  color: var(--negative);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Health factor chip (green >=2, amber 1-2, red <1 per DESIGN.md)    */
+/* ------------------------------------------------------------------ */
+
+.hf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: var(--fs-12);
+}
+
+.hf-chip .hf-value {
+  font-weight: 600;
+}
+
+.hf-chip.hf-healthy .hf-value {
+  color: var(--positive);
+}
+
+.hf-chip.hf-warning .hf-value {
+  color: var(--warning);
+}
+
+.hf-chip.hf-danger .hf-value {
+  color: var(--negative);
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilization bar (DESIGN.md: thin, border track + accent fill)      */
+/* ------------------------------------------------------------------ */
+
+.util-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.util-track {
+  width: 72px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.util-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Wallet button                                                      */
+/* ------------------------------------------------------------------ */
+
+.wallet-address {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-12);
+}
+
+.wallet-balance {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-12);
+}
+
+/* ------------------------------------------------------------------ */
+/* Misc                                                               */
+/* ------------------------------------------------------------------ */
+
+.pair-name {
+  font-weight: 600;
+  font-family: var(--font-ui);
+}
+
+.section-gap {
+  margin-top: var(--space-4);
+}
+
+.inline-note {
+  font-size: var(--fs-12);
+  color: var(--text-secondary);
+}

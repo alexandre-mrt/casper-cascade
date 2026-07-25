@@ -1,0 +1,17 @@
+[package]
+edition = "2021"
+name = "cascade-common"
+version = "0.1.0"
+description = "Shared math, errors, and composable guard modules for the Cascade Casper DeFi protocol"
+license = "MIT"
+repository = "https://github.com/alexandre-mrt/casper-cascade"
+
+[dependencies]
+odra = { workspace = true }
+odra-modules = { workspace = true }
+
+[dev-dependencies]
+odra-test = { workspace = true }
+
+[lints]
+workspace = true
