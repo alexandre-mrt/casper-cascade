@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cascade — Swaps, liquidity, and lending on Casper</title>
+    <meta
+      name="description"
+      content="Cascade is a constant-product AMM and an over-collateralized money market, built with Odra and verified by 170 contract tests on Casper 2.0."
+    />
+    <meta name="theme-color" content="#0B0D10" />
+    <meta property="og:title" content="Cascade — Swaps, liquidity, and lending on Casper" />
+    <meta
+      property="og:description"
+      content="A constant-product AMM and an over-collateralized money market on Casper 2.0. 0.30% swap fee, health-factor risk engine, 170 contract tests."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230B0D10'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23E4002B'/%3E%3C/svg%3E"
+    />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="frame nav">
+        <a class="wordmark" href="/">
+          <span class="wordmark-glyph" aria-hidden="true"></span>
+          CASCADE
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#protocol">Protocol</a>
+          <a href="/app/swap">Swap</a>
+          <a href="/app/pools">Pools</a>
+          <a href="/app/lending">Lending</a>
+          <a href="https://github.com/alexandre-mrt/casper-cascade#readme">Docs</a>
+        </nav>
+        <a class="btn btn-red btn-nav" href="/app">Launch App</a>
+      </div>
+    </header>
+
+    <div class="tickerbar" aria-hidden="true">
+      <div class="ticker" id="ticker">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ── Hero ─────────────────────────────────────────────── -->
+      <section class="hero">
+        <div class="frame hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow reveal r0">
+              <span class="tick" aria-hidden="true"></span>AMM · Lending · Casper 2.0
+            </p>
+            <h1 class="reveal r1">Swaps, liquidity, and lending&nbsp;&mdash; on&nbsp;Casper.</h1>
+            <p class="hero-sub reveal r2">
+              Cascade is a constant-product AMM and an over-collateralized money market, built with
+              Odra and verified by 170 contract tests on Casper&nbsp;2.0.
+            </p>
+            <div class="hero-ctas reveal r3">
+              <a class="btn btn-red" href="/app">Launch App</a>
+              <a class="btn btn-ghost" href="https://github.com/alexandre-mrt/casper-cascade"
+                >View the code</a
+              >
+            </div>
+            <p class="hero-note mono reveal r3">
+              <code>x·y=k</code> asserted on every swap · unaudited reference implementation
+            </p>
+          </div>
+
+          <div class="hero-widget reveal r4">
+            <div class="swap-card">
+              <div class="swap-head">
+                <span class="swap-title">Swap</span>
+                <span class="swap-slippage mono">slippage 0.50%</span>
+              </div>
+
+              <div class="swap-field">
+                <div class="swap-field-top">
+                  <label class="swap-label mono" for="sell-amount">Sell</label>
+                  <span class="swap-balance mono">Balance <span id="sell-balance">12,480.00</span></span>
+                </div>
+                <div class="swap-field-mid">
+                  <input
+                    id="sell-amount"
+                    class="swap-amount mono"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    spellcheck="false"
+                    value="1,000.00"
+                  />
+                  <button
+                    type="button"
+                    class="token-chip mono"
+                    id="sell-token"
+                    title="Token selection is available in the app"
+                  >
+                    <span class="token-glyph glyph-musdc" aria-hidden="true"></span
+                    ><span id="sell-token-sym">mUSDC</span>
+                  </button>
+                </div>
+                <div class="swap-field-sub mono" id="sell-usd">≈ $1,000.00</div>
+              </div>
+
+              <div class="swap-invert">
+                <button type="button" id="invert" class="mono" aria-label="Invert swap direction">
+                  ↓
+                </button>
+              </div>
+
+              <div class="swap-field">
+                <div class="swap-field-top">
+                  <label class="swap-label mono" for="buy-amount">Buy</label>
+                  <span class="swap-balance mono">Balance <span id="buy-balance">1,064,822.55</span></span>
+                </div>
+                <div class="swap-field-mid">
+                  <input
+                    id="buy-amount"
+                    class="swap-amount mono"
+                    readonly
+                    tabindex="-1"
+                    value="85,153.19"
+                  />
+                  <button
+                    type="button"
+                    class="token-chip mono"
+                    id="buy-token"
+                    title="Token selection is available in the app"
+                  >
+                    <span class="token-glyph glyph-wcspr" aria-hidden="true"></span
+                    ><span id="buy-token-sym">WCSPR</span>
+                  </button>
+                </div>
+                <div class="swap-field-sub mono" id="buy-usd">≈ $997.00</div>
+              </div>
+
+              <dl class="swap-meta mono">
+                <div>
+                  <dt>Rate</dt>
+                  <dd id="rate">1 WCSPR = 0.011707 mUSDC</dd>
+                </div>
+                <div>
+                  <dt>Price impact</dt>
+                  <dd id="impact">0.04%</dd>
+                </div>
+                <div>
+                  <dt>Min received</dt>
+                  <dd id="minout">84,727.42 WCSPR</dd>
+                </div>
+                <div>
+                  <dt>Fee</dt>
+                  <dd id="fee-line">0.30% · 3.00 mUSDC</dd>
+                </div>
+              </dl>
+
+              <a class="btn btn-red btn-block" href="/app/swap">Swap</a>
+            </div>
+            <p class="swap-caption mono">
+              Preview — quotes use the router&rsquo;s <code>get_amount_out</code> math against a mock
+              pool.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Stat bar ─────────────────────────────────────────── -->
+      <section class="stats" aria-label="Protocol facts">
+        <div class="frame stats-grid">
+          <div class="stat">
+            <span class="stat-num">0.30%</span>
+            <span class="stat-label">swap fee, every pool</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">170</span>
+            <span class="stat-label">contract tests, 0 failing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">7</span>
+            <span class="stat-label">on-chain WASM modules</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2.0&thinsp;/&thinsp;2.9</span>
+            <span class="stat-label">Casper / Odra stack</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Product blocks ───────────────────────────────────── -->
+      <section class="products" id="protocol">
+        <div class="frame">
+          <header class="section-head">
+            <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Protocol</p>
+            <h2>Three mechanisms, one venue.</h2>
+          </header>
+        </div>
+        <div class="frame products-grid">
+          <article class="product">
+            <p class="product-kicker mono">01 — AMM</p>
+            <h3>Swap &amp; provide</h3>
+            <p>
+              Constant-product pools with a 0.3% fee. The <code>x·y=k</code> invariant is asserted
+              on every swap, LP positions are CEP-18 tokens, and the router does multi-hop swaps
+              with slippage and deadline guards.
+            </p>
+            <p class="product-foot mono">Pair · Factory · Router</p>
+          </article>
+          <article class="product">
+            <p class="product-kicker mono">02 — Lending</p>
+            <h3>Supply &amp; borrow</h3>
+            <p>
+              Supply to earn, borrow against collateral. Utilization-kink interest rates,
+              index-based accrual, and interest-bearing supply shares.
+            </p>
+            <p class="product-foot mono">Market · PriceOracle</p>
+          </article>
+          <article class="product">
+            <p class="product-kicker mono">03 — Risk engine</p>
+            <h3>Gate &amp; liquidate</h3>
+            <p>
+              Health-factor gating on every borrow and withdraw, plus close-factor-capped
+              liquidations with a liquidation bonus. Reentrancy-guarded, checked
+              <code>U256</code>/<code>U512</code> math throughout.
+            </p>
+            <p class="product-foot mono">LendingPool</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── Architecture ─────────────────────────────────────── -->
+      <section class="arch" id="architecture">
+        <div class="frame">
+          <header class="section-head">
+            <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Architecture</p>
+            <h2>Six contracts, one composable system.</h2>
+            <p class="section-sub">
+              An AMM swap moves a pair&rsquo;s cumulative price accumulators; the TWAP adapter reads
+              them into the oracle; the oracle prices every lending market. One deployment, no
+              external dependencies.
+            </p>
+            <p class="arch-flow mono">
+              swap <span class="flow-arrow" aria-hidden="true">─▶</span> price accumulators
+              <span class="flow-arrow" aria-hidden="true">─▶</span> TWAP oracle
+              <span class="flow-arrow" aria-hidden="true">─▶</span> market pricing
+              <span class="flow-arrow" aria-hidden="true">─▶</span> health factor
+            </p>
+          </header>
+          <div class="arch-grid">
+            <div class="arch-cell">
+              <p class="arch-name mono">Pair</p>
+              <p class="arch-role">
+                Constant-product pool with a CEP-18 LP token, locked minimum liquidity, and TWAP
+                price accumulators.
+              </p>
+            </div>
+            <div class="arch-cell">
+              <p class="arch-name mono">Factory</p>
+              <p class="arch-role">
+                Registry of pairs keyed by the sorted token pair, with an on-chain integrity check
+                on registration.
+              </p>
+            </div>
+            <div class="arch-cell">
+              <p class="arch-name mono">Router</p>
+              <p class="arch-role">
+                Ratio-preserving liquidity and multi-hop swaps, behind min-output slippage and
+                deadline enforcement.
+              </p>
+            </div>
+            <div class="arch-cell">
+              <p class="arch-name mono">Market</p>
+              <p class="arch-role">
+                Single-asset money market: supply shares, index-based borrow accrual, and a
+                utilization-kink rate model in RAY.
+              </p>
+            </div>
+            <div class="arch-cell">
+              <p class="arch-name mono">PriceOracle</p>
+              <p class="arch-role">
+                Owner-set prices plus an AMM-TWAP adapter; reverts on missing, zero, or stale
+                reads.
+              </p>
+            </div>
+            <div class="arch-cell">
+              <p class="arch-name mono">LendingPool</p>
+              <p class="arch-role">
+                The risk engine: cross-market account liquidity, health-factor gating, and
+                close-factor-capped liquidations.
+              </p>
+            </div>
+            <div class="arch-cell arch-common">
+              <p class="arch-name mono">common</p>
+              <p class="arch-role">
+                Shared foundation — checked <code>U256</code>/<code>U512</code> fixed-point math, a
+                shared error catalogue, and <code>Ownable</code> · <code>Pauseable</code> ·
+                <code>ReentrancyGuard</code> modules.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Security ─────────────────────────────────────────── -->
+      <section class="security" id="security">
+        <div class="frame">
+          <header class="section-head">
+            <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Security</p>
+            <h2>Enforced, not promised.</h2>
+          </header>
+          <div class="sec-grid">
+            <ul class="sec-list">
+              <li>
+                <span class="sec-idx mono">01</span>
+                <span
+                  >Reentrancy guards on every state-mutating entry point that calls out to CEP-18
+                  tokens — the suite includes a live reentrancy-attack test with a malicious
+                  token.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">02</span>
+                <span
+                  >The constant product is asserted non-decreasing after every swap
+                  (<code>Error::KInvariantViolated</code>), and the first mint permanently locks a
+                  minimum liquidity.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">03</span>
+                <span
+                  >Checked <code>U256</code>/<code>U512</code> arithmetic with
+                  <code>U512</code> intermediates — no early truncation, rounding always in the
+                  protocol&rsquo;s favor.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">04</span>
+                <span
+                  >Health-factor gating on every borrow and withdraw
+                  (<code>Error::InsufficientCollateral</code>); on-behalf routing closes the
+                  direct-market bypass.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">05</span>
+                <span
+                  >Liquidations require a health factor below 1
+                  (<code>Error::HealthyPosition</code>), are capped by a close factor, and round in
+                  the liquidator-safe direction.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">06</span>
+                <span
+                  >Min-output slippage and a deadline on every router path —
+                  <code>Error::InsufficientOutput</code>, <code>Error::Expired</code>.</span
+                >
+              </li>
+              <li>
+                <span class="sec-idx mono">07</span>
+                <span
+                  >First-depositor share inflation neutralized: <code>MINIMUM_SHARES</code> locked
+                  dead on the first supply, with a <code>min_shares_out</code> bound.</span
+                >
+              </li>
+            </ul>
+            <aside class="sec-note">
+              <h3>Unaudited reference implementation</h3>
+              <p>
+                Cascade is tested end-to-end on the Odra in-memory VM, but no third-party security
+                review has been performed. The mock token has an open mint and must never be
+                deployed to mainnet. Oracle prices are trusted inputs; the single-pool TWAP adapter
+                is only as manipulation-resistant as its pool&rsquo;s depth.
+              </p>
+              <a
+                class="sec-link mono"
+                href="https://github.com/alexandre-mrt/casper-cascade/blob/main/SECURITY.md"
+                >Read SECURITY.md →</a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Closing CTA ──────────────────────────────────────── -->
+      <section class="cta">
+        <div class="frame cta-grid">
+          <div class="cta-card">
+            <p class="product-kicker mono">App</p>
+            <h3>Launch the app</h3>
+            <p>
+              Swap, provide liquidity, and manage lending positions against a local or testnet
+              Casper node.
+            </p>
+            <a class="btn btn-red" href="/app">Launch App</a>
+          </div>
+          <div class="cta-card">
+            <p class="product-kicker mono">Code</p>
+            <h3>Explore the code</h3>
+            <p>
+              Contracts, TypeScript SDK, frontend, and this site — MIT-licensed, tests included.
+            </p>
+            <a class="btn btn-ghost" href="https://github.com/alexandre-mrt/casper-cascade"
+              >View the code</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ───────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="frame footer-grid">
+        <div class="footer-brand">
+          <p class="wordmark footer-mark">
+            <span class="wordmark-glyph" aria-hidden="true"></span>
+            CASCADE
+          </p>
+          <p class="footer-line">
+            A constant-product AMM and over-collateralized money market on Casper&nbsp;2.0.
+            Reference implementation — unaudited.
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Protocol">
+          <p class="footer-head mono">Protocol</p>
+          <a class="mono" href="/app/swap">Swap</a>
+          <a class="mono" href="/app/pools">Pools</a>
+          <a class="mono" href="/app/lending">Lending</a>
+        </nav>
+        <nav class="footer-col" aria-label="Developers">
+          <p class="footer-head mono">Developers</p>
+          <a class="mono" href="https://github.com/alexandre-mrt/casper-cascade">GitHub</a>
+          <a
+            class="mono"
+            href="https://github.com/alexandre-mrt/casper-cascade/blob/main/SECURITY.md"
+            >SECURITY.md</a
+          >
+          <a class="mono" href="https://github.com/alexandre-mrt/casper-cascade/tree/main/sdk"
+            >TypeScript SDK</a
+          >
+        </nav>
+        <nav class="footer-col" aria-label="Built on">
+          <p class="footer-head mono">Built on</p>
+          <a class="mono" href="https://casper.network">Casper 2.0</a>
+          <a class="mono" href="https://odra.dev">Odra 2.9</a>
+        </nav>
+      </div>
+      <div class="frame footer-bottom mono">
+        <span>© 2026 Cascade · MIT license</span>
+        <span>Casper 2.0 · Odra 2.9 · 170 tests</span>
+      </div>
+      <div class="cascade-rule" aria-hidden="true"></div>
+    </footer>
+  </body>
+</html>

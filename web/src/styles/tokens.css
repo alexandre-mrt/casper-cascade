@@ -1,0 +1,29 @@
+/* Design tokens — mirrors ../DESIGN.md and SITE_DESIGN.md exactly. */
+
+:root {
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-2: #1b1f26;
+  --border: #1e2228;
+  --border-hi: #2a2f37;
+  --ink: #e7eaee;
+  --ink-2: #9ba3ae;
+  --ink-3: #5b636e;
+  --red: #e4002b;
+  --red-hi: #ff2445;
+  --pos: #3fb950;
+  --neg: #f85149;
+
+  --font-display: "Bricolage Grotesque Variable", "Helvetica Neue", Helvetica, sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --frame-max: 1200px;
+  --frame-pad: 32px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --frame-pad: 20px;
+  }
+}

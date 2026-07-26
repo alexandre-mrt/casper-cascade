@@ -1,0 +1,121 @@
+/* Sticky hairline nav + the terminal swap ticker underneath it. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  height: 64px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark-glyph {
+  width: 11px;
+  height: 11px;
+  background: var(--red);
+  flex: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.15s ease-out;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.btn-nav {
+  height: 36px;
+  padding: 0 18px;
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav {
+    justify-content: space-between;
+  }
+}
+
+/* ── Ticker ──────────────────────────────────────────────── */
+.tickerbar {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.ticker {
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  border-inline: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  padding: 9px 0 9px var(--frame-pad);
+  will-change: transform;
+  width: max-content;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 44px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+
+.ticker-item::before {
+  content: "";
+  width: 1px;
+  height: 12px;
+  background: var(--red);
+  margin-right: 4px;
+  flex: none;
+}
+
+.tk-verb {
+  color: var(--ink-3);
+  letter-spacing: 0.08em;
+}
+
+.tk-body {
+  color: var(--ink-2);
+}
+
+.tk-meta {
+  color: var(--ink-3);
+}

@@ -1,0 +1,272 @@
+/* Hero — asymmetric two-column: copy left, swap widget right. */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 72px;
+  align-items: center;
+  padding-block: 96px 88px;
+}
+
+.hero-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(42px, 6.4vw, 82px);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  margin-top: 26px;
+}
+
+.hero-sub {
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--ink-2);
+  max-width: 50ch;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+/* ── Staggered reveal (opacity + small translate only) ───── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: rise 0.2s ease-out both;
+}
+
+.r0 {
+  animation-delay: 0.05s;
+}
+
+.r1 {
+  animation-delay: 0.12s;
+}
+
+.r2 {
+  animation-delay: 0.19s;
+}
+
+.r3 {
+  animation-delay: 0.26s;
+}
+
+.r4 {
+  animation-delay: 0.33s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
+/* ── Swap widget (styled like the app: DESIGN.md card spec) ─ */
+.hero-widget {
+  justify-self: end;
+  width: min(420px, 100%);
+}
+
+.swap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.swap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.swap-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.swap-slippage {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.swap-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: border-color 0.15s ease-out;
+}
+
+.swap-field:focus-within {
+  border-color: var(--red);
+}
+
+.swap-field-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.swap-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+.swap-balance {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.swap-field-mid {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.swap-amount {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.swap-amount[readonly] {
+  color: var(--ink-2);
+}
+
+.token-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 11px;
+  cursor: default;
+  transition: border-color 0.15s ease-out;
+}
+
+.token-chip:hover {
+  border-color: var(--border-hi);
+}
+
+.token-glyph {
+  width: 9px;
+  height: 9px;
+  flex: none;
+}
+
+.glyph-musdc {
+  background: var(--ink-3);
+}
+
+.glyph-wcspr {
+  background: var(--red);
+}
+
+.swap-field-sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.swap-invert {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.swap-invert button {
+  width: 32px;
+  height: 32px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+.swap-invert button:hover {
+  border-color: var(--red);
+  color: var(--ink);
+}
+
+.swap-meta {
+  display: grid;
+  gap: 7px;
+  margin: 16px 2px;
+  font-size: 12px;
+}
+
+.swap-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.swap-meta dt {
+  color: var(--ink-3);
+}
+
+.swap-meta dd {
+  color: var(--ink-2);
+}
+
+.swap-caption {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.swap-caption code {
+  font-size: 10.5px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding-block: 64px;
+  }
+
+  .hero-widget {
+    justify-self: start;
+  }
+}
