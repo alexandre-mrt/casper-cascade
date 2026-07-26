@@ -1,0 +1,6 @@
+contracts
+web
+.git
+**/node_modules
+**/dist
+**/target
