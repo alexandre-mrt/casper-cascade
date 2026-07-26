@@ -11,6 +11,7 @@ A full-stack DeFi protocol on the [Casper Network](https://casper.network) (Casp
 | Contracts | `contracts/` | Rust/WASM smart contracts (Odra 2.9.0) |
 | SDK | `sdk/` | TypeScript client over `casper-js-sdk` v5 |
 | App | `app/` | React + Vite frontend (Swap / Pools / Lending) |
+| Site | `web/` | Marketing landing page (Vite + vanilla TS) |
 
 ### Protocol
 
@@ -45,7 +46,7 @@ cargo odra test          # run the full suite on the Odra in-memory VM
 cargo odra build         # compile every contract to optimized WASM (-> contracts/wasm/)
 ```
 
-165 tests cover AMM liquidity/swap math and the k-invariant, a live reentrancy-attack scenario, interest accrual over simulated time, the utilization rate model at and above the kink, health-factor gating, liquidation math, and a full end-to-end integration test (an AMM swap moving the TWAP oracle to push a lending position below a health factor of 1 and enable its liquidation).
+170 tests cover AMM liquidity/swap math and the k-invariant, a live reentrancy-attack scenario, interest accrual over simulated time, the utilization rate model at and above the kink, health-factor gating, liquidation math, and a full end-to-end integration test (an AMM swap moving the TWAP oracle to push a lending position below a health factor of 1 and enable its liquidation).
 
 ### SDK
 
@@ -76,7 +77,8 @@ contracts/          Odra workspace
   amm/              pair, factory, router
   lending/          oracle, market, pool (risk engine)
 sdk/                TypeScript client (casper-js-sdk v5)
-app/                React + Vite frontend
+app/                React + Vite frontend (dashboard)
+web/                marketing landing page (Vite + vanilla TS)
 DESIGN.md           frontend design system
 SECURITY.md         trust model, security notes, known limitations
 ```
