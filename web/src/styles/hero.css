@@ -15,13 +15,14 @@
   line-height: 1.03;
   letter-spacing: -0.025em;
   margin-top: 26px;
+  overflow-wrap: break-word;
 }
 
 .hero-sub {
   margin-top: 24px;
   font-size: 17px;
   color: var(--ink-2);
-  max-width: 50ch;
+  max-width: min(50ch, 100%);
 }
 
 .hero-ctas {
@@ -87,6 +88,8 @@
 }
 
 .swap-card {
+  width: 100%;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -261,12 +264,32 @@
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 1000px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): never let content min-width force the track (and the
+       page) wider than the viewport — the widget's 420px did exactly that. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 56px;
     padding-block: 64px;
   }
 
+  .hero-copy,
+  .hero-widget {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
   .hero-widget {
     justify-self: start;
+    width: min(420px, 100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-copy h1 {
+    font-size: clamp(32px, 10.5vw, 42px);
+  }
+
+  .hero-widget {
+    width: 100%;
   }
 }

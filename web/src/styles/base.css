@@ -12,6 +12,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Safety net: nothing may ever scroll the page sideways. Wide elements
+   (the ticker) clip inside their own overflow container. `clip` is
+   preferred — unlike `hidden` it creates no scroll container. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
